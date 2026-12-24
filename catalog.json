@@ -1,0 +1,79 @@
+{
+  "name": "Tape Diary",
+  "home": "",
+  "tapes": [
+    {
+      "id": "01",
+      "artist": "Postcard Radio",
+      "title": "Sunday Ferry",
+      "year": "2022",
+      "color": "#d09660",
+      "text": "开船的时候，耳机刚好播到第二首。",
+      "image": "",
+      "images": [],
+      "url": "",
+      "sample": true
+    },
+    {
+      "id": "02",
+      "artist": "纸飞机",
+      "title": "逆风航行",
+      "year": "2023",
+      "color": "#a1c6cb",
+      "text": "晚霞落在对面的楼顶，风吹起窗帘。",
+      "image": "",
+      "images": [],
+      "url": "",
+      "sample": true
+    },
+    {
+      "id": "03",
+      "artist": "June Letters",
+      "title": "Out of Office",
+      "year": "2023",
+      "color": "#f0e6ce",
+      "text": "把那次公路旅行装进一盒磁带。",
+      "image": "",
+      "images": [],
+      "url": "",
+      "sample": true
+    },
+    {
+      "id": "04",
+      "artist": "La nuit",
+      "title": "Minuit à Paris",
+      "year": "2024",
+      "color": "#3c4465",
+      "text": "",
+      "image": "",
+      "images": [],
+      "url": "",
+      "sample": true
+    },
+    {
+      "id": "05",
+      "artist": "北岸电台",
+      "title": "第七班列车",
+      "year": "2024",
+      "color": "#ca523d",
+      "text": "",
+      "image": "",
+      "images": [],
+      "url": "",
+      "sample": true
+    },
+    {
+      "id": "06",
+      "artist": "Harbor Club",
+      "title": "Between Two Cities",
+      "year": "2025",
+      "color": "#dfc561",
+      "text": "这是用来试写的磁带。点「编辑手记」，就能换成你听过的专辑。",
+      "image": "",
+      "images": [],
+      "url": "",
+      "sample": true
+    }
+  ],
+  "shows": []
+}

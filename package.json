@@ -1,0 +1,15 @@
+{
+  "name": "tape-diary-source",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A personal cassette shelf, concert map and diary",
+  "scripts": {
+    "build": "node tools/build.cjs",
+    "test": "node --test tools/check.test.cjs"
+  },
+  "devDependencies": {
+    "three": "0.180.0",
+    "esbuild": "0.28.2"
+  },
+  "license": "UNLICENSED"
+}

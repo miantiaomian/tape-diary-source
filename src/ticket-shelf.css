@@ -1,0 +1,27 @@
+
+.ticket-print{position:relative;display:block;width:100%;line-height:0;isolation:isolate;touch-action:pan-y pinch-zoom}
+.ticket-face{position:relative;display:block;filter:drop-shadow(0 2px 2px #0005)}
+.ticket-stack:before,.ticket-stack:after{
+ content:"";position:absolute;inset:1% 2% 0 0;z-index:-1;transform-origin:center;
+ background:#cdc3b5;transform:rotate(3.5deg) translate(1.4%,1%);box-shadow:0 1px 4px #0007;
+ mask:radial-gradient(circle at 100% 50%,transparent 16%,black 16.4%)}
+.ticket-stack[data-layers="3"]:before{background:#94897a;transform:rotate(6.5deg) translate(2%,2%)}
+.ticket-stack[data-layers="2"]:before{display:none}
+#appear .ticket-stack{transform:rotate(-1.8deg);touch-action:pinch-zoom}
+#appear .ticket-stack[data-layers="3"]:before{transform:rotate(5.5deg) translate(2%,1%)}
+#appear .ticket-stack .live-ticket{touch-action:pinch-zoom}
+
+#stage.closed{scrollbar-gutter:auto;overflow:hidden;touch-action:none}
+#stage.closed canvas{cursor:grab;touch-action:none}
+#stage.closed canvas:active{cursor:grabbing}
+#stage.closed :is(#music,#slit,#switcher,#appear,#pins),body:has(#stage.closed) #editTape .editLabel{display:none!important}
+
+body:has(#stage.closed) :is(#editTape,#edit),#stage.closed #localEdit{
+ position:fixed;left:max(21px,calc(50% - min(265px,49vw,48vh)));top:50%;transform:translate(-50%,-50%);
+ z-index:12;display:grid;place-items:center;padding:0;width:40px;height:42px;border:0;background:transparent;color:#f5f4ef;opacity:.84
+}
+#edit svg,#editTape svg,#localEdit{display:none}
+body:has(#stage.closed) :is(#editTape,#edit,#localEdit) svg{display:block}
+body:has(#stage.closed) #edit .editLabel{display:none}
+body:has(#stage.closed) :is(#editTape,#edit,#localEdit):hover{opacity:1;color:white}
+body:has(#stage.closed) #editTape[hidden]{display:none!important}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Tape Diary</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230e0e0e%22%2F%3E%3Cpath%20d%3D%22M4%207h24v18H4Z%22%20fill%3D%22%23eee5ce%22%2F%3E%3Cpath%20d%3D%22M6%209h20v3H6z%22%20fill%3D%22%23c22f27%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2213%22%20width%3D%2218%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22%23181715%22%2F%3E%3Cg%20fill%3D%22%23eee5ce%22%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%2216.5%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2221%22%20cy%3D%2216.5%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22m9%2025%201-3h12l1%203%22%20fill%3D%22%23181715%22%2F%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="src/diary.css">
+<link rel="stylesheet" href="src/editor.css">
+<link rel="stylesheet" href="src/ticket-shelf.css">
+</head>
+<body class="wall"><svg class="defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<pattern id="age" patternUnits="userSpaceOnUse" width="160" height="160"><image id="paperGrain" width="160" height="160" opacity=".27"/></pattern>
+<linearGradient id="shading" x2="0" y2="1"><stop stop-color="#090802" stop-opacity=".48"/><stop offset=".16" stop-color="#1a1916" stop-opacity=".15"/><stop offset=".52" stop-color="#f8eed5" stop-opacity=".015"/><stop offset=".91" stop-color="#fffbe5" stop-opacity=".055"/><stop offset="1" stop-color="#131109" stop-opacity=".2"/></linearGradient>
+<linearGradient id="shine"><stop stop-color="#fff" stop-opacity=".1"/><stop offset=".04" stop-color="#f9faff" stop-opacity=".19"/><stop offset=".07" stop-color="#f9faff" stop-opacity="0"/><stop offset=".88" stop-color="#f9faff" stop-opacity="0"/><stop offset=".95" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".27"/></linearGradient>
+<linearGradient id="caseReflection" x2=".95" y2=".04"><stop stop-color="white" stop-opacity="0"/><stop offset=".22" stop-color="white" stop-opacity=".018"/><stop offset=".65" stop-color="white" stop-opacity=".04"/><stop offset=".66" stop-color="white" stop-opacity=".11"/><stop offset=".71" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+<linearGradient id="rim" x2="0" y2="1"><stop stop-color="#f0eee7"/><stop offset=".06" stop-color="#9b9995"/><stop offset=".2" stop-color="#53514c"/><stop offset=".55" stop-color="#c2c2ba"/><stop offset=".88" stop-color="#635f60"/><stop offset=".955" stop-color="#dcdad3"/><stop offset="1" stop-color="#54514b"/></linearGradient>
+<linearGradient id="plastic"><stop stop-color="#2a2a2b" stop-opacity=".9"/><stop offset=".27" stop-color="#dbdddf" stop-opacity=".76"/><stop offset=".5" stop-color="#141416" stop-opacity=".65"/><stop offset=".75" stop-color="#e2e3e6" stop-opacity=".2"/><stop offset="1" stop-color="#413d36" stop-opacity=".73"/></linearGradient>
+<linearGradient id="caseTop" x2=".1" y2="1"><stop stop-color="#242424"/><stop offset=".62" stop-color="#62625f"/><stop offset="1" stop-color="#aaa9a4"/></linearGradient>
+<linearGradient id="sideFace"><stop stop-color="#b6b4ad"/><stop offset=".13" stop-color="#797975"/><stop offset=".51" stop-color="#343436"/><stop offset=".9" stop-color="#93938c"/><stop offset="1" stop-color="#54504a"/></linearGradient>
+<symbol id="iPlay" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3.8Q6 2 7.6 3L21 11Q22.5 12 21 13L7.6 21Q6 22 6 20Z"/></symbol>
+<symbol id="iPause" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3h5v18H5zm9 0h5v18h-5z"/></symbol>
+<symbol id="iNext" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4l13 8L4 20zm13 0h3v16h-3z"/></symbol>
+<symbol id="iList" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M2 5h3m3 0h14M2 12h3m3 0h14M2 19h3m3 0h14"/></symbol>
+<symbol id="iArrow" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.65" fill="none" d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+<symbol id="iCass" viewBox="0 0 44 31"><rect width="44" height="30" rx="4" fill="currentColor"/><path fill="#121311" d="M4 4H40V21H4ZM9 30l2-6h22l2 6"/><path fill="currentColor" d="M10 6H34V8H10Z"/><g fill="currentColor"><circle cx="12" cy="14" r="4"/><circle cx="32" cy="14" r="4"/></g><path stroke="currentColor" stroke-width="1.2" d="M18 14H26"/></symbol>
+</defs></svg>
+<section id="desk"><a id="profileHome" hidden rel="noopener">GitHub ↗</a>
+<div id="library"><div id="intro"><span>TAPE DIARY</span><span class="vol"></span></div><div id="stack"></div><div id="tools" hidden><button id="newTape">＋ 新磁带</button><button id="atlasEdit">演出足迹</button><button id="manage">整理与导出</button></div>
+</div></section>
+<main id="stage" aria-label="磁带与手记" tabindex="-1">
+<canvas aria-label="打开的磁带盒和地图"></canvas>
+<div id="flatMap" hidden></div>
+<div id="slit" hidden><article id="sheet">
+<div class="stub"><span>SIDE A</span><span id="number"></span></div>
+<div class="heading"><div class="cover"><img alt=""></div><div><h2></h2><div id="title"></div></div></div>
+<div id="story"></div><div id="photos"></div><div id="foot"></div>
+</article></div>
+<div id="pins" hidden></div><aside id="appear" aria-live="polite" aria-hidden="true"></aside>
+<div id="switcher" hidden><button id="prev" aria-label="上一盒">←</button><span id="count"></span><button id="next" aria-label="下一盒">→</button></div>
+<div id="music" hidden>
+<a id="listen" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="访问专辑页面">
+<svg width="138" height="30" viewBox="0 0 138 30" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M3 6Q10 5.3 22 6L23 25 4 24.6Q2.5 14 3.4 6M3 7L22 7" />
+<path class="play" d="M10 9L19 15 9 21Z"/>
+<path d="M34 6Q33 15 33.4 22M39 13L39.5 22M39 9l.2-1M52 13C46 10 41 15 48 17S54 23 44 21M58 8L59 22M55 14L63 13M65 17Q75 15 71 12C68 10 61 20 69 21Q72 22 74 20M78 13L78 22Q80 4 86 21M96 14L97 22M95 10l.2-1M103 8L105 22M100 14L110 12M117 6L119 17M120 22l.2-1M124 5L126 16M127 21l.2-1M132 4L134 15M135 20l.2-1"/>
+</svg>
+</a>
+<a id="credit" hidden rel="noopener noreferrer" target="_blank"></a>
+</div>
+<p id="loading">正在打开磁带…</p>
+</main>
+<p id="notice" role="status" hidden></p>
+<button id="foley" aria-label="磁带音效" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="waves" d="M16 9q3 3 0 6m3-9q6 6 0 12"/><path class="silent" d="M16 9l6 6m0-6-6 6"/></svg></button>
