@@ -15724,10 +15724,10 @@ const foley=makeFoley()
 
 </script>
 <script>window.tapeSources.push(document.currentScript.outerHTML);
-// 取出后停在合盖状态。只有按下和松开都在盒上且没有拖动时才打开。
+// 取出后保持合盖并立即自转。只有按下和松开都在盒上且没有拖动时才打开。
 function closedCase(){
  let waiting=false,gesture=null,frame=0,busy=false
- const stop=()=>{clearTimeout(wake);cancelAnimationFrame(frame);frame=0}
+ const stop=()=>{cancelAnimationFrame(frame);frame=0}
  function leave(){
   stop();waiting=busy=false;gesture=null
   stage.classList.remove('closed')
@@ -15757,24 +15757,19 @@ function closedCase(){
  function open(){
   release(now=>{start=now-flat*openingMs;draw(now);foley.opened()})
  }
- // 释放后先沿最后的拖动方向滑行，速度按真实时间衰减。
- // 静止片刻，再逐渐过渡到一圈 42 秒的匀速转动。
- let wake=0
+ // 合盖的第一帧就按固定角速度自转，手势速度相对自转速度按时间衰减。
  function drift(x=0,y=0){
   stop()
   if(!waiting||busy||gesture||reduced||document.hidden||document.querySelector('dialog[open]'))return
-  let last=performance.now(),elapsed=0
-  const decay=415,delay=1800,turn=Math.PI*2/42000
+  let last=performance.now(),blend=Math.min(1,Math.hypot(x,y)/.005)
+  const decay=415,turn=Math.PI*2/42000
   function advance(now){
    if(!waiting||busy||gesture||document.hidden||document.querySelector('dialog[open]'))return
-   const dt=Math.min(72,Math.max(0,now-last));last=now;elapsed+=dt
+   const dt=Math.min(72,Math.max(0,now-last));last=now
    const k=Math.exp(-dt/decay),f=decay*(1-k)/16
-   const auto=turn*dt*smooth(elapsed,delay,delay+1400)
-   if(Math.abs(x)+Math.abs(y)>.00009||auto)view.spin(x*f+auto,y*f)
-   x*=k;y*=k
-   if(elapsed<delay&&Math.abs(x)+Math.abs(y)<.00009){
-    wake=setTimeout(()=>{last=performance.now();elapsed=delay;frame=requestAnimationFrame(advance)},delay-elapsed)
-   }else frame=requestAnimationFrame(advance)
+   view.spin(x*f+turn*(dt-f*16*blend),y*f)
+   x*=k;y*=k;blend*=k
+   frame=requestAnimationFrame(advance)
   }
   frame=requestAnimationFrame(advance)
  }
